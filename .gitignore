@@ -40,3 +40,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# raw photos and old site files, not used by the site
+/raw-assets/

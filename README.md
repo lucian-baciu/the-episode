@@ -6,15 +6,21 @@ The project uses Next.js, TypeScript, Tailwind CSS, and shadcn/ui. Product, cont
 
 ## Requirements
 
-- Node.js 22.13 or newer
+- Node.js 22.13 or later in the 22.x series (22.24.0 is pinned in `.nvmrc`)
 - npm
 
 ## Local development
 
-```bash
-npm install
+In PowerShell with NVM for Windows, run these commands from the project root.
+
+```powershell
+nvm install 22.24.0
+nvm use 22.24.0
+npm ci
 npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) or the URL printed by Next.js. For later runs, use `npm run dev` with the same Node version active.
 
 ## Validation
 
@@ -23,4 +29,8 @@ npm run build
 npm run lint
 ```
 
-The repository currently contains the project foundation and context only. The starter preview will be replaced when homepage implementation begins.
+Run `npm start` after a successful build to preview production locally.
+
+## Vercel
+
+Use the repository root, the Next.js framework preset, and Node.js 22.x. Keep the default build command and output directory.
