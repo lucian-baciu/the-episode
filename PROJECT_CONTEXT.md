@@ -7,7 +7,7 @@ Last updated: 30 September 2026
 Decided 17 December 2026:
 
 - **The two penthouses are presented as one joint offer.** Do not separate them, do not create a page or card per apartment, and do not say which photo belongs to which. This replaces every instruction below about separate apartment pages, comparison, per-unit booking, and unit-labelled photos (sections 5, 6, 7.4, 7.5, 8, 15, 16, 17 and 18).
-- Languages are Romanian, English, Hungarian, German and French. Each has a homepage and one gallery, location and FAQ page.
+- Languages are Romanian, English, Hungarian, German and French. Each has a homepage, with the photos, their carousel and all the questions, and one location page.
 - All texts live in `content/translations.ts`, one key with every language. Pages read them with `t("KEY")` from `lib/i18n.ts`.
 - Until a booking engine is integrated, the date form hands the chosen dates to WhatsApp or Booking.com.
 - Booking.com scores live in `content/site.ts` with a `verifiedOn` date that is shown on the site. Update them together.

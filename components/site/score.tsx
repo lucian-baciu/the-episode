@@ -120,18 +120,18 @@ export function ScoreAwardRow({
     <Link
       href={reviewsHref(locale)}
       className={cn(
-        "flex w-fit items-center gap-3.5 rounded-xl bg-award py-2.5 pr-5 pl-2.5 font-award text-white",
+        "flex w-fit items-center gap-2.5 rounded-xl bg-award py-2 pr-4 pl-2 font-award text-white",
         className,
       )}
     >
       <span
-        className={cn(circle, "w-16 shrink-0 text-[1.75rem] font-black")}
+        className={cn(circle, "w-12 shrink-0 text-xl font-black")}
       >
         {formatScore(locale, bookingRating.score)}
       </span>
       <span className="leading-snug">
-        <span className="block text-lg font-extrabold">Booking.com</span>
-        <span className="block text-award-gold-light">
+        <span className="block font-extrabold">Booking.com</span>
+        <span className="block text-sm text-award-gold-light">
           {t("SCORE_COUNT", { count: bookingRating.count })}
         </span>
       </span>

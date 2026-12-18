@@ -15,16 +15,16 @@ export function MobileBar({ locale }: { locale: Locale }) {
         source
         className="mb-1.5 font-medium"
       />
-      <div className="flex gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <a
           href={`${pagePath(locale)}#rezervare`}
           className={buttonVariants({
             variant: "booking",
             className:
-              "h-12 min-w-0 flex-1 px-3 text-center text-base leading-tight whitespace-normal max-[359px]:text-sm",
+              "h-12 px-2 text-base max-[359px]:text-sm",
           })}
         >
-          {t("CTA_AVAILABILITY")}
+          {t("CTA_AVAILABILITY_SHORT")}
         </a>
         <a
           href={whatsappUrl(t("CTA_WHATSAPP_MESSAGE"))}
@@ -33,7 +33,7 @@ export function MobileBar({ locale }: { locale: Locale }) {
           className={buttonVariants({
             variant: "whatsapp",
             className:
-              "h-12 px-4 text-base max-[359px]:px-3 max-[359px]:text-sm",
+              "h-12 px-2 text-base max-[359px]:text-sm",
           })}
         >
           <WhatsAppIcon /> WhatsApp

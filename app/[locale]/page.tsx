@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Amenities } from "@/components/site/amenities";
 import { Closing } from "@/components/site/closing";
-import { FaqList, homeFaq } from "@/components/site/faq-list";
+import { allFaq, FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { LocationDetails } from "@/components/site/location-details";
 import { PhotoGallery } from "@/components/site/photo-gallery";
@@ -16,8 +14,13 @@ import {
   ScoreAwardRow,
   ScoreBadge,
 } from "@/components/site/score";
-import { heroBackground, photos, previewPhotos } from "@/content/photos";
-import { isLocale, pagePath } from "@/content/site";
+import {
+  carouselPhotos,
+  heroBackground,
+  photos,
+  previewPhotos,
+} from "@/content/photos";
+import { isLocale } from "@/content/site";
 import { bookingFormKeys, getT, pick } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -49,28 +52,34 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           />
           <div className="absolute inset-0 bg-linear-to-b from-night/45 via-night/15 to-transparent sm:bg-linear-to-r" />
         </div>
-        <div className="wrap min-h-[34rem] pt-10 pb-28 sm:min-h-[min(74svh,42rem)] sm:pt-20 lg:flex lg:items-start lg:justify-between lg:gap-12">
-          <div className="max-w-2xl">
-            <ScoreAwardRow locale={locale} className="mb-6 lg:hidden" />
-            <h1 className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">
+        {/* Phones: pb-42 is the same 3.5rem as on top, plus what the form and score cover. */}
+        <div className="wrap pt-14 pb-42 sm:min-h-[min(74svh,42rem)] sm:pt-20 sm:pb-60 lg:pb-28">
+          <div className="max-w-2xl max-sm:text-center">
+            <h1 className="text-[2.6rem] leading-[1.05] max-[359px]:text-4xl font-bold tracking-tight sm:text-6xl">
               {t("HERO_TITLE")}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
+            <p className="mt-5 max-w-xl text-xl leading-relaxed text-white/90 max-sm:text-balance sm:text-xl">
               {t("HERO_TEXT")}
             </p>
           </div>
-          <a
-            href="#recenzii"
-            className="shrink-0 rounded-2xl bg-award px-11 pt-7 pb-9 shadow-2xl shadow-night/60 transition-transform hover:scale-103 motion-reduce:transition-none max-lg:hidden"
-          >
-            <ScoreAward locale={locale} className="w-48" />
-          </a>
         </div>
       </section>
 
       <section className="bg-night text-white">
         <div className="wrap relative -mt-16 sm:-mt-20">
-          <BookingForm locale={locale} labels={pick(t, bookingFormKeys)} />
+          <div className="relative">
+            <ScoreAwardRow
+              locale={locale}
+              className="absolute right-4 bottom-[calc(100%-1rem)] shadow-lg shadow-night/40 sm:hidden"
+            />
+            <a
+              href="#recenzii"
+              className="absolute right-6 bottom-[calc(100%-3rem)] rounded-xl bg-award px-5 pt-4 pb-5 shadow-xl shadow-night/50 transition-transform hover:scale-103 motion-reduce:transition-none max-sm:hidden"
+            >
+              <ScoreAward locale={locale} className="w-32" />
+            </a>
+            <BookingForm locale={locale} labels={pick(t, bookingFormKeys)} />
+          </div>
         </div>
         <div className="wrap section grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <div>
@@ -82,14 +91,17 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               {t("JACUZZI_OCCASION")}
             </p>
           </div>
-          <Image
-            src={photos.jacuzziNight.src}
-            alt={t(photos.jacuzziNight.alt)}
-            width={photos.jacuzziNight.width}
-            height={photos.jacuzziNight.height}
-            sizes="(min-width: 1024px) 640px, 100vw"
-            className="rounded-lg"
-          />
+          {/* Edge to edge, down to the next section, while stacked. */}
+          <div className="max-lg:-mx-5 max-lg:-mb-18 sm:max-lg:-mx-8 sm:max-lg:-mb-28">
+            <Image
+              src={photos.jacuzziNight.src}
+              alt={t(photos.jacuzziNight.alt)}
+              width={photos.jacuzziNight.width}
+              height={photos.jacuzziNight.height}
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="w-full lg:rounded-lg"
+            />
+          </div>
         </div>
       </section>
 
@@ -104,17 +116,16 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Amenities t={t} />
       </section>
 
-      <section className="wrap pb-18 sm:pb-28">
+      <section id="galerie" className="wrap scroll-mt-20 pb-18 sm:pb-28">
         <h2 className="heading">{t("GALLERY_TITLE")}</h2>
         <div className="mt-10">
-          <PhotoGallery photos={previewPhotos} t={t} featured />
+          <PhotoGallery
+            photos={carouselPhotos}
+            previewCount={previewPhotos.length}
+            t={t}
+            featured
+          />
         </div>
-        <Link
-          href={pagePath(locale, "gallery")}
-          className="text-link mt-6 text-lg"
-        >
-          {t("CTA_ALL_PHOTOS")} <ArrowRight aria-hidden className="size-5" />
-        </Link>
       </section>
 
       <Reviews locale={locale} />
@@ -125,17 +136,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <LocationDetails locale={locale} />
       </section>
 
-      <section className="wrap grid gap-8 pb-18 sm:pb-28 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <section
+        id="intrebari"
+        className="wrap grid scroll-mt-20 gap-8 pb-18 sm:pb-28 lg:grid-cols-[4fr_8fr] lg:gap-16"
+      >
         <h2 className="heading">{t("FAQ_TITLE")}</h2>
-        <div>
-          <FaqList ids={homeFaq} t={t} />
-          <Link
-            href={pagePath(locale, "faq")}
-            className="text-link mt-6 text-lg"
-          >
-            {t("CTA_ALL_FAQ")} <ArrowRight aria-hidden className="size-5" />
-          </Link>
-        </div>
+        <FaqList ids={allFaq} t={t} />
       </section>
 
       <Closing locale={locale} />

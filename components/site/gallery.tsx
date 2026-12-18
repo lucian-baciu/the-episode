@@ -2,16 +2,21 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { galleryKeys, Labels } from "@/lib/i18n";
 
-/** Photo grid with a full-screen viewer. `featured` enlarges the first photo. */
+/**
+ * Grid of the first `previewCount` photos, with a full-screen carousel of all
+ * of them. `featured` enlarges the first photo.
+ */
 export function Gallery({
   photos,
+  previewCount = photos.length,
   labels,
   featured = false,
 }: {
   photos: { src: string; alt: string }[];
+  previewCount?: number;
   labels: Labels<(typeof galleryKeys)[number]>;
   featured?: boolean;
 }) {
@@ -24,13 +29,18 @@ export function Gallery({
       i === null ? i : (i + by + photos.length) % photos.length,
     );
 
+  const open = (index: number) => {
+    setCurrent(index);
+    dialog.current?.showModal();
+  };
+
   const control =
     "grid size-12 place-items-center rounded-full border border-white/40 text-white hover:bg-white/15";
 
   return (
     <>
       <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
-        {photos.map((item, index) => {
+        {photos.slice(0, previewCount).map((item, index) => {
           const large = featured && index === 0;
           return (
             <li
@@ -40,10 +50,7 @@ export function Gallery({
               <button
                 type="button"
                 aria-label={`${labels.GALLERY_OPEN}: ${item.alt}`}
-                onClick={() => {
-                  setCurrent(index);
-                  dialog.current?.showModal();
-                }}
+                onClick={() => open(index)}
                 className={`relative block aspect-3/2 w-full cursor-zoom-in overflow-hidden rounded-lg bg-muted ${
                   large ? "lg:aspect-auto lg:h-full" : ""
                 }`}
@@ -64,6 +71,16 @@ export function Gallery({
           );
         })}
       </ul>
+      {previewCount < photos.length && (
+        <button
+          type="button"
+          onClick={() => open(0)}
+          className="text-link mt-6 cursor-pointer text-lg"
+        >
+          {labels.CTA_ALL_PHOTOS} ({photos.length})
+          <ArrowRight aria-hidden className="size-5" />
+        </button>
+      )}
 
       <dialog
         ref={dialog}
@@ -77,10 +94,13 @@ export function Gallery({
       >
         {photo && current !== null && (
           <div className="flex h-full flex-col">
-            <div className="flex items-center justify-between p-3 pl-5">
-              <p aria-live="polite">
+            <div className="flex items-center justify-between gap-4 p-3 pl-5">
+              <p aria-live="polite" className="shrink-0">
                 {current + 1} / {photos.length}
                 <span className="sr-only">: {photo.alt}</span>
+              </p>
+              <p className="text-center text-sm text-white/70">
+                {labels.GALLERY_NOTE}
               </p>
               <button
                 type="button"

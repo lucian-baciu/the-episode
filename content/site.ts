@@ -20,26 +20,12 @@ export const siteUrl = "https://www.the-episode.ro";
 
 /** Sub-pages and their slug in each language. */
 export const pages = {
-  gallery: {
-    ro: "galerie",
-    en: "gallery",
-    hu: "galeria",
-    de: "galerie",
-    fr: "galerie",
-  },
   location: {
     ro: "locatie",
     en: "location",
     hu: "helyszin",
     de: "lage",
     fr: "emplacement",
-  },
-  faq: {
-    ro: "intrebari-frecvente",
-    en: "faq",
-    hu: "gyakori-kerdesek",
-    de: "haeufige-fragen",
-    fr: "questions-frequentes",
   },
 } as const satisfies Record<string, Record<Locale, string>>;
 export type PageKey = keyof typeof pages;

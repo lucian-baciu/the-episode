@@ -13,7 +13,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const links = navLinks(locale);
 
   return (
-    <header className="sticky top-0 z-40 bg-night text-white">
+    <header className="sticky top-0 z-40 bg-night text-white max-md:border-b max-md:border-white/25">
       <div className="wrap flex h-16 items-center justify-between gap-6">
         <Link href={pagePath(locale)} aria-label={`The Episode, ${t("NAV_HOME")}`}>
           <Image

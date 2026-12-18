@@ -152,17 +152,6 @@ export function BookingForm({
         </label>
         <button
           type="submit"
-          value="whatsapp"
-          className={buttonVariants({
-            variant: "whatsapp",
-            size: "cta",
-            className: "col-span-2 sm:col-span-3 xl:col-span-1",
-          })}
-        >
-          <WhatsAppIcon /> {labels.FORM_ASK}
-        </button>
-        <button
-          type="submit"
           value="booking"
           className={buttonVariants({
             variant: "booking",
@@ -171,6 +160,20 @@ export function BookingForm({
           })}
         >
           {labels.FORM_BOOKING}
+        </button>
+        <button
+          type="submit"
+          value="whatsapp"
+          className={buttonVariants({
+            variant: "whatsapp",
+            size: "cta",
+            className: "relative col-span-2 sm:col-span-3 xl:col-span-1",
+          })}
+        >
+          <WhatsAppIcon /> {labels.FORM_ASK}
+          <span className="absolute -top-3 right-3 rounded-full bg-gold px-2.5 py-0.5 text-xs leading-4 font-bold whitespace-nowrap text-night">
+            {labels.FORM_ASK_TAG}
+          </span>
         </button>
       </div>
       <p

@@ -26,6 +26,7 @@ export const bookingFormKeys = [
   "FORM_GUESTS_ONE",
   "FORM_GUESTS_MANY",
   "FORM_ASK",
+  "FORM_ASK_TAG",
   "FORM_BOOKING",
   "FORM_NOTE",
   "FORM_ERROR_REQUIRED",
@@ -36,8 +37,10 @@ export const bookingFormKeys = [
 
 export const galleryKeys = [
   "GALLERY_PAGE_TITLE",
+  "GALLERY_NOTE",
   "GALLERY_OPEN",
   "GALLERY_PREVIOUS",
   "GALLERY_NEXT",
   "GALLERY_CLOSE",
+  "CTA_ALL_PHOTOS",
 ] as const satisfies TranslationKey[];

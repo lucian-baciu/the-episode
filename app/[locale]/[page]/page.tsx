@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Closing } from "@/components/site/closing";
-import { allFaq, FaqList } from "@/components/site/faq-list";
 import { LocationDetails } from "@/components/site/location-details";
-import { PhotoGallery } from "@/components/site/photo-gallery";
 import { ScoreBadge } from "@/components/site/score";
-import { allPhotos, photos } from "@/content/photos";
+import { photos } from "@/content/photos";
 import {
   isLocale,
   locales,
@@ -18,9 +16,7 @@ import { getT } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
 const titleKeys = {
-  gallery: "GALLERY_PAGE_TITLE",
   location: "LOCATION_PAGE_TITLE",
-  faq: "FAQ_PAGE_TITLE",
 } as const;
 
 export const dynamicParams = false;
@@ -53,18 +49,9 @@ export default async function SubPage({
         <h1 className="heading">{t(titleKeys[key])}</h1>
         <ScoreBadge
           locale={locale}
-          category={key === "location" ? "location" : undefined}
+          category="location"
           className="mt-6"
         />
-
-        {key === "gallery" && (
-          <>
-            <p className="mt-5 mb-10 text-lg text-muted-foreground">
-              {t("GALLERY_NOTE")}
-            </p>
-            <PhotoGallery photos={allPhotos} t={t} />
-          </>
-        )}
 
         {key === "location" && (
           <>
@@ -90,12 +77,6 @@ export default async function SubPage({
               </div>
             </div>
           </>
-        )}
-
-        {key === "faq" && (
-          <div className="mt-10 max-w-3xl">
-            <FaqList ids={allFaq} t={t} />
-          </div>
         )}
       </div>
       <Closing locale={locale} />

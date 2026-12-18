@@ -10,9 +10,7 @@ import { getT } from "./i18n";
 
 const metaKeys = {
   home: ["META_HOME_TITLE", "META_HOME_DESCRIPTION"],
-  gallery: ["META_GALLERY_TITLE", "META_GALLERY_DESCRIPTION"],
   location: ["META_LOCATION_TITLE", "META_LOCATION_DESCRIPTION"],
-  faq: ["META_FAQ_TITLE", "META_FAQ_DESCRIPTION"],
 } as const;
 
 export function pageMetadata(locale: Locale, page?: PageKey): Metadata {

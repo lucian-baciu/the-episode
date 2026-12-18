@@ -14,9 +14,6 @@ export const allFaq = [
   "SMOKING",
 ] as const;
 
-/** Questions shown on the homepage. */
-export const homeFaq = allFaq.slice(0, 6);
-
 export function FaqList({
   ids,
   t,

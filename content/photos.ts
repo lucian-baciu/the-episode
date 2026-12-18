@@ -59,7 +59,7 @@ export const photos = {
 
 export const allPhotos: Photo[] = Object.values(photos);
 
-/** First photos shown on the homepage. The full set is on the gallery page. */
+/** First photos shown on the homepage. "See all photos" opens the rest in the carousel. */
 export const previewPhotos: Photo[] = [
   photos.jacuzziDusk,
   photos.bedroomDark,
@@ -67,4 +67,10 @@ export const previewPhotos: Photo[] = [
   photos.loungeSunset,
   photos.bedroomWine,
   photos.jacuzziEvening,
+];
+
+/** Homepage carousel order: the preview photos first, then the others. */
+export const carouselPhotos: Photo[] = [
+  ...previewPhotos,
+  ...allPhotos.filter((photo) => !previewPhotos.includes(photo)),
 ];
