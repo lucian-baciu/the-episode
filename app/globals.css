@@ -98,6 +98,7 @@
     outline-offset: 3px;
   }
   .bg-night :focus-visible,
+  .bg-black :focus-visible,
   .bg-booking :focus-visible {
     outline-color: #ffffff;
   }

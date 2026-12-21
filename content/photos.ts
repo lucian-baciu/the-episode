@@ -23,19 +23,31 @@ const photo = (
 ): Photo => ({ src, width, height, alt });
 
 /**
- * Homepage background. Already darkened for text on top, so it is kept out of
- * the gallery.
+ * The old site's hero image, now in the jacuzzi section. Already darkened, so
+ * it is kept out of the gallery.
  */
-export const heroBackground = photo(
+export const jacuzziSectionPhoto = photo(
   "/images/hero-section.jpg",
   "PHOTO_HERO",
   2500,
   1666,
 );
 
+/**
+ * Homepage background, darkened in the page by an adjustable black overlay
+ * (`heroShade` in app/[locale]/page.tsx).
+ */
+export const heroBackground = photo(
+  "/images/jacuzzi-steam.jpg",
+  "PHOTO_JACUZZI_STEAM",
+  1671,
+  941,
+);
+
 export const photos = {
   hero: photo("/images/jacuzzi-sunset.jpg", "PHOTO_HERO"),
   jacuzziDusk: photo("/images/jacuzzi-dusk.jpg", "PHOTO_JACUZZI_DUSK"),
+  jacuzziSteam: photo("/images/jacuzzi-steam.jpg", "PHOTO_JACUZZI_STEAM", 1671, 941),
   jacuzziNight: photo("/images/jacuzzi-night-violet.jpg", "PHOTO_JACUZZI_NIGHT", 2400, 1350),
   loungeSunset: photo("/images/terrace-lounge-sunset.jpg", "PHOTO_LOUNGE_SUNSET"),
   bedroomDark: photo("/images/bedroom-dark.jpg", "PHOTO_BEDROOM_DARK"),

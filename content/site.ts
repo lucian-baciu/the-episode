@@ -1,6 +1,9 @@
 export const locales = ["ro", "en", "hu", "de", "fr"] as const;
 export type Locale = (typeof locales)[number];
 
+/** Cookie with the language the visitor picked in the switch. */
+export const localeCookie = "locale";
+
 export const isLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
@@ -65,7 +68,7 @@ export const whatsappUrl = (message: string) =>
 
 export function bookingUrl(
   locale: Locale,
-  stay?: { checkIn: string; checkOut: string; guests: number },
+  stay?: { checkIn: string; checkOut: string },
 ) {
   const url = new URL(
     `https://www.booking.com/hotel/ro/the-episode-jacuzzi-penthouse.${localeInfo[locale].booking}.html`,
@@ -73,8 +76,6 @@ export function bookingUrl(
   if (stay) {
     url.searchParams.set("checkin", stay.checkIn);
     url.searchParams.set("checkout", stay.checkOut);
-    url.searchParams.set("group_adults", String(stay.guests));
-    url.searchParams.set("no_rooms", "1");
   }
   return url.toString();
 }

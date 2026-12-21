@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 import {
   bookingRating,
   formatScore,
@@ -64,6 +65,36 @@ export function ScoreBadge({
             <span className="block text-sm">{t("HERO_REVIEWS", { count })}</span>
           </>
         )}
+      </span>
+    </Link>
+  );
+}
+
+/** Just a gold star and the score, for tight spots like the header. */
+export function ScoreStar({
+  locale,
+  className,
+}: {
+  locale: Locale;
+  className?: string;
+}) {
+  const t = getT(locale);
+  const { count, score } = bookingRating;
+  const label = `${formatScore(locale, score)}, ${t("SCORE_LABEL")}, ${t("HERO_REVIEWS", { count })}`;
+  return (
+    <Link
+      href={reviewsHref(locale)}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "inline-flex h-11 items-center gap-1.5 font-semibold underline-offset-4 hover:underline",
+        className,
+      )}
+    >
+      <Star aria-hidden className="size-4 fill-gold text-gold" />
+      <span>
+        {formatScore(locale, score)}
+        <span className="font-normal text-white/70">/10</span>
       </span>
     </Link>
   );

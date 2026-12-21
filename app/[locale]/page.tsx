@@ -17,7 +17,7 @@ import {
 import {
   carouselPhotos,
   heroBackground,
-  photos,
+  jacuzziSectionPhoto,
   previewPhotos,
 } from "@/content/photos";
 import { isLocale } from "@/content/site";
@@ -30,6 +30,13 @@ export async function generateMetadata({
   const { locale } = await params;
   return isLocale(locale) ? pageMetadata(locale) : {};
 }
+
+/**
+ * How dark the hero photo gets, from 0 (no overlay) to 1 (black): `top` over
+ * the whole photo, `bottom` at its lower edge, where the lit jacuzzi is, and
+ * `from` the point (in %) where it starts to darken.
+ */
+const heroShade = { top: 0.25, bottom: 0.7, from: 35 };
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -48,13 +55,19 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             fill
             preload
             sizes="(max-width: 640px) 230vw, 100vw"
-            className="object-cover object-[60%_40%]"
+            className="object-cover object-[50%_75%]"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-night/45 via-night/15 to-transparent sm:bg-linear-to-r" />
+          {/* Black overlay: the whole photo, then darker towards the bottom. */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(to bottom, rgb(0 0 0 / ${heroShade.top}) 0%, rgb(0 0 0 / ${heroShade.top}) ${heroShade.from}%, rgb(0 0 0 / ${heroShade.bottom}) 100%)`,
+            }}
+          />
         </div>
         {/* Phones: pb-42 is the same 3.5rem as on top, plus what the form and score cover. */}
         <div className="wrap pt-14 pb-42 sm:min-h-[min(74svh,42rem)] sm:pt-20 sm:pb-60 lg:pb-28">
-          <div className="max-w-2xl max-sm:text-center">
+          <div className="max-w-2xl text-shadow-lg text-shadow-black/50 max-sm:text-center">
             <h1 className="text-[2.6rem] leading-[1.05] max-[359px]:text-4xl font-bold tracking-tight sm:text-6xl">
               {t("HERO_TITLE")}
             </h1>
@@ -65,7 +78,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section className="bg-night text-white">
+      <section className="bg-black text-white">
         <div className="wrap relative -mt-16 sm:-mt-20">
           <div className="relative">
             <ScoreAwardRow
@@ -94,10 +107,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           {/* Edge to edge, down to the next section, while stacked. */}
           <div className="max-lg:-mx-5 max-lg:-mb-18 sm:max-lg:-mx-8 sm:max-lg:-mb-28">
             <Image
-              src={photos.jacuzziNight.src}
-              alt={t(photos.jacuzziNight.alt)}
-              width={photos.jacuzziNight.width}
-              height={photos.jacuzziNight.height}
+              src={jacuzziSectionPhoto.src}
+              alt={t(jacuzziSectionPhoto.alt)}
+              width={jacuzziSectionPhoto.width}
+              height={jacuzziSectionPhoto.height}
               sizes="(min-width: 1024px) 640px, 100vw"
               className="w-full lg:rounded-lg"
             />

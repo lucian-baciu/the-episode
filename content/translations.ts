@@ -97,6 +97,13 @@ export const translations = {
   },
 
   // Buttons and links used in several places
+  CTA_PRICES: {
+    ro: "Vezi prețuri",
+    en: "See prices",
+    hu: "Árak",
+    de: "Preise ansehen",
+    fr: "Voir les prix",
+  },
   CTA_AVAILABILITY: {
     ro: "Verifică disponibilitatea",
     en: "Check availability",
@@ -215,27 +222,6 @@ export const translations = {
     de: "Abreise",
     fr: "Départ",
   },
-  FORM_GUESTS: {
-    ro: "Oaspeți",
-    en: "Guests",
-    hu: "Vendégek",
-    de: "Gäste",
-    fr: "Voyageurs",
-  },
-  FORM_GUESTS_ONE: {
-    ro: "1 persoană",
-    en: "1 guest",
-    hu: "1 fő",
-    de: "1 Person",
-    fr: "1 personne",
-  },
-  FORM_GUESTS_MANY: {
-    ro: "{count} persoane",
-    en: "{count} guests",
-    hu: "{count} fő",
-    de: "{count} Personen",
-    fr: "{count} personnes",
-  },
   FORM_ASK: {
     ro: "Cere oferta pe WhatsApp",
     en: "Get a quote on WhatsApp",
@@ -286,11 +272,18 @@ export const translations = {
     fr: "Le départ doit être après l'arrivée.",
   },
   FORM_MESSAGE: {
-    ro: "Bună! Aș vrea să rezerv la The Episode, {checkIn} - {checkOut}, {guests}. Este disponibil și cât costă?",
-    en: "Hello! I would like to book The Episode, {checkIn} - {checkOut}, {guests}. Is it available, and how much does it cost?",
-    hu: "Üdv! Szeretnék foglalni a The Episode szállásra, {checkIn} - {checkOut}, {guests}. Szabad ez az időpont, és mennyibe kerül?",
-    de: "Hallo! Ich möchte The Episode buchen, {checkIn} - {checkOut}, {guests}. Ist es frei und was kostet es?",
-    fr: "Bonjour ! Je voudrais réserver The Episode, {checkIn} - {checkOut}, {guests}. Est-ce disponible et à quel prix ?",
+    ro: "Bună! Aș vrea să rezerv la The Episode, {checkIn} - {checkOut}. Este disponibil și cât costă?",
+    en: "Hello! I would like to book The Episode, {checkIn} - {checkOut}. Is it available, and how much does it cost?",
+    hu: "Üdv! Szeretnék foglalni a The Episode szállásra, {checkIn} - {checkOut}. Szabad ez az időpont, és mennyibe kerül?",
+    de: "Hallo! Ich möchte The Episode buchen, {checkIn} - {checkOut}. Ist es frei und was kostet es?",
+    fr: "Bonjour ! Je voudrais réserver The Episode, {checkIn} - {checkOut}. Est-ce disponible et à quel prix ?",
+  },
+  FORM_MESSAGE_NO_DATES: {
+    ro: "Bună! Aș vrea să rezerv la The Episode. Ce perioade aveți libere și cât costă?",
+    en: "Hello! I would like to book The Episode. Which dates are free, and how much does it cost?",
+    hu: "Üdv! Szeretnék foglalni a The Episode szállásra. Milyen időpontok szabadok, és mennyibe kerül?",
+    de: "Hallo! Ich möchte The Episode buchen. Welche Termine sind frei und was kostet es?",
+    fr: "Bonjour ! Je voudrais réserver The Episode. Quelles dates sont libres et à quel prix ?",
   },
 
   // Jacuzzi section
@@ -661,6 +654,20 @@ export const translations = {
     de: "Ja. Das Wasser ist beheizt und der Whirlpool steht das ganze Jahr zur Verfügung.",
     fr: "Oui. L'eau est chauffée et le jacuzzi est disponible toute l'année.",
   },
+  FAQ_TEMPERATURE_Q: {
+    ro: "Ce temperatură are apa din jacuzzi?",
+    en: "How warm is the jacuzzi water?",
+    hu: "Milyen meleg a jakuzzi vize?",
+    de: "Wie warm ist das Wasser im Whirlpool?",
+    fr: "Quelle est la température de l'eau du jacuzzi ?",
+  },
+  FAQ_TEMPERATURE_A: {
+    ro: "Între 37 și 40 de grade, în funcție de sezon.",
+    en: "Between 37 and 40 °C, depending on the season.",
+    hu: "37 és 40 °C között, évszaktól függően.",
+    de: "Zwischen 37 und 40 °C, je nach Jahreszeit.",
+    fr: "Entre 37 et 40 °C, selon la saison.",
+  },
   FAQ_SHARED_Q: {
     ro: "Împărțim jacuzzi-ul sau terasa cu alți oaspeți?",
     en: "Do we share the jacuzzi or terrace with other guests?",
@@ -725,11 +732,11 @@ export const translations = {
     fr: "Comment se fait le paiement ?",
   },
   FAQ_PAYMENT_A: {
-    ro: "În prezent, plata se face numerar.",
-    en: "At the moment, payment is in cash.",
-    hu: "Jelenleg készpénzzel lehet fizetni.",
-    de: "Derzeit ist nur Barzahlung möglich.",
-    fr: "Pour le moment, le paiement se fait en espèces.",
+    ro: "Numerar, BT Pay sau Revolut.",
+    en: "In cash, BT Pay or Revolut.",
+    hu: "Készpénzzel, BT Pay-jel vagy Revoluttal.",
+    de: "Bar, mit BT Pay oder mit Revolut.",
+    fr: "En espèces, par BT Pay ou par Revolut.",
   },
   FAQ_CHILDREN_Q: {
     ro: "Putem veni cu copii?",
@@ -753,11 +760,11 @@ export const translations = {
     fr: "Les animaux sont-ils acceptés ?",
   },
   FAQ_PETS_A: {
-    ro: "Nu, nu putem primi animale de companie.",
-    en: "No, we cannot host pets.",
-    hu: "Nem, háziállatokat nem tudunk fogadni.",
-    de: "Nein, Haustiere können wir leider nicht aufnehmen.",
-    fr: "Non, nous ne pouvons pas accueillir d'animaux.",
+    ro: "Vă rugăm să ne contactați special pentru astfel de cereri.",
+    en: "Please contact us directly for requests like this.",
+    hu: "Az ilyen kérésekkel kérjük, külön keressetek meg minket.",
+    de: "Für solche Anfragen kontaktieren Sie uns bitte direkt.",
+    fr: "Pour ce type de demande, merci de nous contacter directement.",
   },
   FAQ_PARTY_Q: {
     ro: "Putem organiza o petrecere?",
@@ -767,25 +774,11 @@ export const translations = {
     fr: "Peut-on organiser une fête ?",
   },
   FAQ_PARTY_A: {
-    ro: "Nu. Petrecerile și evenimentele nu sunt permise, iar orele de liniște sunt între 22:00 și 07:00.",
-    en: "No. Parties and events are not allowed, and quiet hours are between 22:00 and 07:00.",
-    hu: "Nem. Bulik és rendezvények nem megengedettek, a csendes időszak 22:00 és 07:00 között van.",
-    de: "Nein. Partys und Veranstaltungen sind nicht erlaubt, die Ruhezeit gilt von 22:00 bis 07:00 Uhr.",
-    fr: "Non. Les fêtes et les événements ne sont pas autorisés, et le calme est demandé entre 22h00 et 7h00.",
-  },
-  FAQ_SMOKING_Q: {
-    ro: "Se poate fuma?",
-    en: "Is smoking allowed?",
-    hu: "Szabad dohányozni?",
-    de: "Darf man rauchen?",
-    fr: "Peut-on fumer ?",
-  },
-  FAQ_SMOKING_A: {
-    ro: "Nu, fumatul nu este permis.",
-    en: "No, smoking is not allowed.",
-    hu: "Nem, a dohányzás nem megengedett.",
-    de: "Nein, Rauchen ist nicht erlaubt.",
-    fr: "Non, il est interdit de fumer.",
+    ro: "Vă rugăm să ne contactați special pentru astfel de cereri.",
+    en: "Please contact us directly for requests like this.",
+    hu: "Az ilyen kérésekkel kérjük, külön keressetek meg minket.",
+    de: "Für solche Anfragen kontaktieren Sie uns bitte direkt.",
+    fr: "Pour ce type de demande, merci de nous contacter directement.",
   },
 
   // Closing and footer
@@ -819,6 +812,13 @@ export const translations = {
     hu: "Kivilágított jakuzzi a teraszon, háttérben Kolozsvár alkonyatkor",
     de: "Beleuchteter Whirlpool auf der Terrasse vor Cluj in der Dämmerung",
     fr: "Jacuzzi éclairé sur la terrasse, avec Cluj au crépuscule en arrière-plan",
+  },
+  PHOTO_JACUZZI_STEAM: {
+    ro: "Jacuzzi luminat violet, cu aburi, noaptea, deasupra luminilor orașului",
+    en: "Steaming jacuzzi lit violet at night, above the city lights",
+    hu: "Gőzölgő, lila fényű jakuzzi éjszaka, a város fényei felett",
+    de: "Dampfender, violett beleuchteter Whirlpool bei Nacht über den Lichtern der Stadt",
+    fr: "Jacuzzi fumant éclairé en violet la nuit, au‑dessus des lumières de la ville",
   },
   PHOTO_JACUZZI_NIGHT: {
     ro: "Jacuzzi luminat violet, noaptea, cu luminile orașului în spate",

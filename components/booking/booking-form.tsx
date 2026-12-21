@@ -12,8 +12,6 @@ import {
 import type { bookingFormKeys, Labels } from "@/lib/i18n";
 import { interpolate } from "@/lib/interpolate";
 
-const maxGuests = 4;
-
 /** Local calendar date as YYYY-MM-DD, optionally shifted by whole days. */
 function isoDate(date: Date, addDays = 0) {
   const d = new Date(
@@ -40,15 +38,9 @@ export function BookingForm({
 }) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState(2);
   const [error, setError] = useState("");
   const checkInRef = useRef<HTMLInputElement>(null);
   const checkOutRef = useRef<HTMLInputElement>(null);
-
-  const guestLabel = (n: number) =>
-    n === 1
-      ? labels.FORM_GUESTS_ONE
-      : interpolate(labels.FORM_GUESTS_MANY, { count: n });
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,20 +60,25 @@ export function BookingForm({
       return;
     }
     setError("");
-
-    const { submitter } = event.nativeEvent as SubmitEvent;
-    const toBooking = (submitter as HTMLButtonElement | null)?.value === "booking";
-    const url = toBooking
-      ? bookingUrl(locale, { checkIn, checkOut, guests })
-      : whatsappUrl(
-          interpolate(labels.FORM_MESSAGE, {
-            checkIn: formatDate(locale, parseIso(checkIn)),
-            checkOut: formatDate(locale, parseIso(checkOut)),
-            guests: guestLabel(guests),
-          }),
-        );
-    window.open(url, "_blank", "noopener");
+    window.open(
+      bookingUrl(locale, { checkIn, checkOut }),
+      "_blank",
+      "noopener",
+    );
   }
+
+  // WhatsApp needs no dates: they go in the message only when both are set
+  // and make sense. A plain link, so it always opens our chat.
+  // An empty check-in sorts before today, so it fails the first test.
+  const datesOk = checkIn >= isoDate(new Date()) && checkOut > checkIn;
+  const whatsappHref = whatsappUrl(
+    datesOk
+      ? interpolate(labels.FORM_MESSAGE, {
+          checkIn: formatDate(locale, parseIso(checkIn)),
+          checkOut: formatDate(locale, parseIso(checkOut)),
+        })
+      : labels.FORM_MESSAGE_NO_DATES,
+  );
 
   const field =
     "mt-1.5 h-12 w-full min-w-0 rounded-lg border border-input bg-white px-3 text-base text-foreground";
@@ -94,8 +91,8 @@ export function BookingForm({
       className="rounded-xl bg-background p-5 text-foreground sm:p-6"
     >
       <h2 className="text-xl font-semibold">{labels.FORM_TITLE}</h2>
-      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-6 xl:grid-cols-[1fr_1fr_1fr_auto_auto] xl:items-end">
-        <label className="min-w-0 text-sm font-medium max-[359px]:col-span-2 sm:col-span-2 xl:col-span-1">
+      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-6 xl:grid-cols-[1fr_1fr_auto_auto] xl:items-end">
+        <label className="min-w-0 text-sm font-medium max-[359px]:col-span-2 sm:col-span-3 xl:col-span-1">
           {labels.FORM_CHECK_IN}
           <input
             ref={checkInRef}
@@ -116,7 +113,7 @@ export function BookingForm({
             }}
           />
         </label>
-        <label className="min-w-0 text-sm font-medium max-[359px]:col-span-2 sm:col-span-2 xl:col-span-1">
+        <label className="min-w-0 text-sm font-medium max-[359px]:col-span-2 sm:col-span-3 xl:col-span-1">
           {labels.FORM_CHECK_OUT}
           <input
             ref={checkOutRef}
@@ -136,23 +133,8 @@ export function BookingForm({
             }}
           />
         </label>
-        <label className="col-span-2 min-w-0 text-sm font-medium xl:col-span-1">
-          {labels.FORM_GUESTS}
-          <select
-            className={field}
-            value={guests}
-            onChange={(e) => setGuests(Number(e.target.value))}
-          >
-            {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
-              <option key={n} value={n}>
-                {guestLabel(n)}
-              </option>
-            ))}
-          </select>
-        </label>
         <button
           type="submit"
-          value="booking"
           className={buttonVariants({
             variant: "booking",
             size: "cta",
@@ -161,9 +143,11 @@ export function BookingForm({
         >
           {labels.FORM_BOOKING}
         </button>
-        <button
-          type="submit"
-          value="whatsapp"
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener"
+          onClick={() => setError("")}
           className={buttonVariants({
             variant: "whatsapp",
             size: "cta",
@@ -174,7 +158,7 @@ export function BookingForm({
           <span className="absolute -top-3 right-3 rounded-full bg-gold px-2.5 py-0.5 text-xs leading-4 font-bold whitespace-nowrap text-night">
             {labels.FORM_ASK_TAG}
           </span>
-        </button>
+        </a>
       </div>
       <p
         id="booking-error"

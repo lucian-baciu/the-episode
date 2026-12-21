@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
 import {
+  localeCookie,
   localeInfo,
   locales,
   pageFromSlug,
@@ -12,6 +13,11 @@ import {
   type Locale,
 } from "@/content/site";
 import { Flag } from "./flag";
+
+/** Remembers the choice for a year, so "/" opens in it next time. */
+function rememberLocale(locale: Locale) {
+  document.cookie = `${localeCookie}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
 
 /** Opens the same page in another language. */
 export function LanguageSwitch({
@@ -51,6 +57,7 @@ export function LanguageSwitch({
                       href={pagePath(option, page)}
                       hrefLang={option}
                       lang={option}
+                      onClick={() => rememberLocale(option)}
                     />
                   }
                   aria-current={current ? "true" : undefined}

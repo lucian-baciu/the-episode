@@ -3,6 +3,7 @@ import type { Translate } from "@/lib/i18n";
 
 export const allFaq = [
   "WINTER",
+  "TEMPERATURE",
   "SHARED",
   "CAPACITY",
   "PARKING",
@@ -11,7 +12,6 @@ export const allFaq = [
   "CHILDREN",
   "PETS",
   "PARTY",
-  "SMOKING",
 ] as const;
 
 export function FaqList({

@@ -6,7 +6,7 @@ import { getT } from "@/lib/i18n";
 import { LanguageSwitch } from "./language-switch";
 import { MobileMenu } from "./mobile-menu";
 import { navLinks } from "./nav-links";
-import { ScoreBadge } from "./score";
+import { ScoreStar } from "./score";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = getT(locale);
@@ -25,11 +25,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             className="h-auto w-44 sm:w-52"
           />
         </Link>
-        <ScoreBadge
-          locale={locale}
-          compact
-          className="mr-auto whitespace-nowrap max-xl:hidden"
-        />
+        <ScoreStar locale={locale} className="mr-auto max-lg:hidden" />
         <div className="flex items-center gap-2 md:gap-4 lg:gap-7">
           <nav className="hidden items-center gap-5 whitespace-nowrap md:flex lg:gap-7">
             {links.map((link) => (
@@ -42,16 +38,19 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </nav>
-          <LanguageSwitch locale={locale} label={t("NAV_LANGUAGE")} />
-          <a
-            href={`${pagePath(locale)}#rezervare`}
-            className={buttonVariants({
-              variant: "booking",
-              className: "h-10 px-4 text-base max-lg:hidden",
-            })}
-          >
-            {t("CTA_AVAILABILITY")}
-          </a>
+          {/* Kept close: the switch already has padding of its own. */}
+          <div className="flex items-center gap-1">
+            <LanguageSwitch locale={locale} label={t("NAV_LANGUAGE")} />
+            <a
+              href={`${pagePath(locale)}#rezervare`}
+              className={buttonVariants({
+                variant: "booking",
+                className: "h-10 px-4 text-base max-lg:hidden",
+              })}
+            >
+              {t("CTA_PRICES")}
+            </a>
+          </div>
           <MobileMenu
             openLabel={t("NAV_MENU_OPEN")}
             closeLabel={t("NAV_MENU_CLOSE")}
