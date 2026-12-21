@@ -47,7 +47,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <>
       <JsonLd locale={locale} />
 
-      <section className="relative isolate bg-night text-white">
+      <section data-area="hero" className="relative isolate bg-night text-white">
         <div className="absolute inset-0 -z-10">
           <Image
             src={heroBackground.src}
@@ -78,7 +78,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section className="bg-black text-white">
+      <section data-area="jacuzzi" className="bg-black text-white">
         <div className="wrap relative -mt-16 sm:-mt-20">
           <div className="relative">
             <ScoreAwardRow
@@ -129,7 +129,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Amenities t={t} />
       </section>
 
-      <section id="galerie" className="wrap scroll-mt-20 pb-18 sm:pb-28">
+      <section id="galerie" data-area="gallery" className="wrap scroll-mt-20 pb-18 sm:pb-28">
         <h2 className="heading">{t("GALLERY_TITLE")}</h2>
         <div className="mt-10">
           <PhotoGallery

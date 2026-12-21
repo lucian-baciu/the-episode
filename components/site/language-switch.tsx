@@ -12,11 +12,13 @@ import {
   pagePath,
   type Locale,
 } from "@/content/site";
+import { track } from "@/lib/analytics";
 import { Flag } from "./flag";
 
 /** Remembers the choice for a year, so "/" opens in it next time. */
 function rememberLocale(locale: Locale) {
   document.cookie = `${localeCookie}=${locale}; path=/; max-age=31536000; samesite=lax`;
+  track("language_change", { language: locale });
 }
 
 /** Opens the same page in another language. */

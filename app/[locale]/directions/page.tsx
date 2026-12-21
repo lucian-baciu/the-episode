@@ -94,7 +94,7 @@ export default async function DirectionsPage({
   );
 
   return (
-    <div className="wrap pt-12 pb-18 sm:pt-20 sm:pb-28">
+    <div data-area="directions" className="wrap pt-12 pb-18 sm:pt-20 sm:pb-28">
       <h1 className="heading">{t("DIRECTIONS_TITLE")}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
         {t("DIRECTIONS_INTRO")}

@@ -10,6 +10,7 @@ import {
   type Locale,
 } from "@/content/site";
 import type { bookingFormKeys, Labels } from "@/lib/i18n";
+import { track } from "@/lib/analytics";
 import { interpolate } from "@/lib/interpolate";
 
 /** Local calendar date as YYYY-MM-DD, optionally shifted by whole days. */
@@ -60,6 +61,7 @@ export function BookingForm({
       return;
     }
     setError("");
+    track("booking_click", { area: "form", dates: "yes" });
     window.open(
       bookingUrl(locale, { checkIn, checkOut }),
       "_blank",
@@ -86,6 +88,7 @@ export function BookingForm({
   return (
     <form
       id="rezervare"
+      data-area="form"
       noValidate
       onSubmit={submit}
       className="rounded-xl bg-background p-5 text-foreground sm:p-6"
@@ -145,6 +148,7 @@ export function BookingForm({
         </button>
         <a
           href={whatsappHref}
+          data-track-dates={datesOk ? "yes" : "no"}
           target="_blank"
           rel="noopener"
           onClick={() => setError("")}

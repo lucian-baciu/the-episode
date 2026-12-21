@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "./whatsapp-icon";
 export function MobileBar({ locale }: { locale: Locale }) {
   const t = getT(locale);
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background px-4 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+    <div data-area="mobile_bar" className="fixed inset-x-0 bottom-0 z-30 border-t bg-background px-4 pt-1.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <ScoreBadge
         locale={locale}
         compact

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito_Sans, Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Analytics } from "@/components/site/analytics";
 import { MobileBar } from "@/components/site/mobile-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -58,6 +59,7 @@ export default async function LocaleLayout({
         <main id="main">{children}</main>
         <SiteFooter locale={locale} />
         <MobileBar locale={locale} />
+        <Analytics />
       </body>
     </html>
   );

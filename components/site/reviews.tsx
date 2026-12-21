@@ -24,7 +24,7 @@ export function Reviews({ locale }: { locale: Locale }) {
   const verifiedOn = new Date(`${bookingRating.verifiedOn}T00:00:00Z`);
 
   return (
-    <section id="recenzii" className="bg-booking text-white">
+    <section id="recenzii" data-area="reviews" className="bg-booking text-white">
       <div className="wrap section grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <ScoreAward locale={locale} className="w-56 sm:w-64" />

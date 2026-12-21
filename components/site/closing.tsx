@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "./whatsapp-icon";
 export function Closing({ locale }: { locale: Locale }) {
   const t = getT(locale);
   return (
-    <section className="relative isolate overflow-hidden bg-night text-white">
+    <section data-area="closing" className="relative isolate overflow-hidden bg-night text-white">
       <Image
         src={photos.loungeSunset.src}
         alt=""

@@ -50,6 +50,7 @@ export function Gallery({
               <button
                 type="button"
                 aria-label={`${labels.GALLERY_OPEN}: ${item.alt}`}
+                data-track="gallery_open"
                 onClick={() => open(index)}
                 className={`relative block aspect-3/2 w-full cursor-zoom-in overflow-hidden rounded-lg bg-muted ${
                   large ? "lg:aspect-auto lg:h-full" : ""
@@ -74,6 +75,8 @@ export function Gallery({
       {previewCount < photos.length && (
         <button
           type="button"
+          data-track="gallery_open"
+          data-track-button="all_photos"
           onClick={() => open(0)}
           className="text-link mt-6 cursor-pointer text-lg"
         >
