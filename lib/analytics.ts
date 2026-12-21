@@ -56,6 +56,13 @@ export function trackClick(target: EventTarget | null) {
   track(event[0], { ...event[1], area, ...pickData(el) });
 }
 
+/** Counts an FAQ answer being opened (by click or keyboard), not closed. */
+export function trackFaq(target: EventTarget | null) {
+  if (!(target instanceof HTMLDetailsElement) || !target.open) return;
+  const question = target.dataset.faq;
+  if (question) track("faq_open", { question });
+}
+
 /** Extra data-track-* attributes, as event parameters. */
 function pickData(el: HTMLElement) {
   const params: Record<string, string> = {};

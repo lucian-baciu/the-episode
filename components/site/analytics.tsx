@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
-import { consentKey, gaId, setConsent, trackClick } from "@/lib/analytics";
+import { consentKey, gaId, setConsent, trackClick, trackFaq } from "@/lib/analytics";
 
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
@@ -23,9 +23,14 @@ export function Analytics() {
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => trackClick(e.target);
+    // "toggle" doesn't bubble, so listen while it travels down.
+    const onToggle = (e: Event) => trackFaq(e.target);
     document.addEventListener("click", onClick, { capture: true });
-    return () =>
+    document.addEventListener("toggle", onToggle, { capture: true });
+    return () => {
       document.removeEventListener("click", onClick, { capture: true });
+      document.removeEventListener("toggle", onToggle, { capture: true });
+    };
   }, []);
 
   if (!gaId) return null;

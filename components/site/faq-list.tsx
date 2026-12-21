@@ -24,7 +24,7 @@ export function FaqList({
   return (
     <div className="divide-y border-y">
       {ids.map((id) => (
-        <details key={id} className="group">
+        <details key={id} data-faq={id.toLowerCase()} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
             {t(`FAQ_${id}_Q`)}
             <Plus
